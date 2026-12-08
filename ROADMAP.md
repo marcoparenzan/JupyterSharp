@@ -18,7 +18,7 @@ the suite plan ([../ScienceSharp/ROADMAP.md](../ScienceSharp/ROADMAP.md), phase 
 3. **Package the library kernels** (`matsharp`, `ndsharp`) in the VS Code extension: run `build/package-extension.ps1` (J-4, J-16).
 4. **Smaller package:** fetch libtorch and OpenCV on first use instead of bundling (J-6, suite S1).
 5. **Linux x64 and macOS arm64:** run the built packages (J-5).
-6. **Ontly and Ralf plugins:** migrate to JupyterSharp abstractions or drop from the documentation (J-3).
+6. **Ontly plugin:** migrate to JupyterSharp abstractions or drop from the documentation (J-3). Ralf is migrated; decide whether to bundle it.
 7. **Clean-up:** historical JupyterNet names in docs, 80 uncommitted changes (J-8, J-9, J-11).
 8. **Publication:** only on request (suite D-F3): packages, tool and Marketplace.
 

@@ -52,7 +52,7 @@ inject live objects into a kernel's context — see [samples/EmbeddingSample](sa
 - `vscode-extension/` — the VS Code extension: notebook type `jupytersharp-notebook` for `*.ipynb`
   files (real Jupyter nbformat, offered as an option rather than hijacking every notebook), one
   multi-language `NotebookController`, an HTML output renderer.
-- `samples/tour.ipynb` — a notebook exercising the seven kernels of the first release (see the per-language samples; `ontly` and `ralf` do not load, J-3). `samples/` also has one
+- `samples/tour.ipynb` — a notebook exercising the seven kernels of the first release (see the per-language samples; `ontly` does not load, J-3; `ralf` needs its plugin folder). `samples/` also has one
   per-language sample notebook (`csharp.ipynb`, `fsharp.ipynb`, `powershell.ipynb`,
   `powerfx.ipynb`, `pysharp.ipynb`, `ontly.ipynb`, `ralf.ipynb`), each focused on one kernel's own
   features. `samples/EmbeddingSample` — a console app embedding `JupyterSharp.Engine` directly and
@@ -67,7 +67,7 @@ inject live objects into a kernel's context — see [samples/EmbeddingSample](sa
   PySharp notebooks, including the full 61-notebook cvintro course.
 
 The library kernel plugins live beside the library they wrap, not in this repo: `PySharp/src/PySharp.JupyterSharp.Kernel`,
-`MatSharp/src/MatSharp.JupyterSharp.Kernel`, `NDSharp/src/NDSharp.JupyterSharp.Kernel`. The Ontly and Ralf kernels (other repos) are not migrated yet (J-3).
+`MatSharp/src/MatSharp.JupyterSharp.Kernel`, `NDSharp/src/NDSharp.JupyterSharp.Kernel`. The Ralf kernel is in the RalfAI repo; the Ontly kernel is not migrated yet (J-3).
 
 ## Quick start
 

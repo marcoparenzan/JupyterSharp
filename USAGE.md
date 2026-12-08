@@ -15,7 +15,7 @@ code --install-extension JupyterSharp\vscode-extension\jupytersharp-notebook-win
 ```
 
 Build the extension packages with `build/package-extension.ps1 -Runtime win-x64|linux-x64|osx-arm64` (43-46 MB each). The PySharp plugin in them has no libtorch or OpenCV: install those with `ScienceSharp\Install-Natives.ps1`, or build with `-BundleNatives` for a self-contained package of about 350 MB on Windows. The PySharp kernel plugin is
-bundled (MatSharp and NDSharp were added to the package script and have not been packaged yet); the Ontly and Ralf plugins are not (they still use the old JupyterNet package). Only Windows x64 has been run.
+bundled (MatSharp and NDSharp were added to the package script and have not been packaged yet); the Ralf plugin is not bundled (see below); the Ontly plugin still uses the old JupyterNet package. Only Windows x64 has been run.
 Everything below is the detailed setup: prerequisites, building from source, the host protocol, embedding.
 
 ## Prerequisites
@@ -33,10 +33,20 @@ Everything below is the detailed setup: prerequisites, building from source, the
 
   Or build it for the gate with `dotnet run --file D:\Dev\Science\MathemaSharp\ops\BuildPySharpKernel.cs`. The packaged extension
   bundles it, so `jupytersharp.kernelPaths` is empty by default. `pysharp` cells fail with "Unknown kernel" until the plugin is found.
-- **Ontly and Ralf plugins are not supported at the moment.** They live in other repos and are still built against the old
-  `JupyterNet.Kernels.Abstractions` package, so this host cannot load them (suite open point S4). The notes below that mention
-  `ontly` and `ralf` describe the design, not what runs today.
-- For `ralf` cells, once the plugin is migrated: an existing RalfAI configuration — either `RALFAI_CONFIG_PATH`
+- **The Ontly plugin is not supported at the moment:** it is still built against the old
+  `JupyterNet.Kernels.Abstractions` package, so this host cannot load it (suite open point S4). The notes below that
+  mention `ontly` describe the design, not what runs today.
+- **Ralf plugin** (`ralf` cells), from the RalfAI repository:
+
+  ```powershell
+  dotnet publish D:\Dev\MarcoParenzan\RalfAI\src\JupyterSharp.Kernels.Ralf -c Release `
+    --artifacts-path D:\Dev\BuildArtifacts\RalfAI -o D:\Dev\BuildArtifacts\RalfAI\publish\JupyterSharp.Kernels.Ralf
+  ```
+
+  Then add that folder to `jupytersharp.kernelPaths` in VS Code, or pass it with `--kernel-paths`. A `ralf` cell works in
+  the folder the host was started in (the notebook's, in VS Code) and Ralf writes its session and cost files there, in
+  `.ralfai`. Pictures made with `Image.GenerateAI` are shown in the cell. Requests to the model may cost money.
+- For `ralf` cells: an existing RalfAI configuration — either `RALFAI_CONFIG_PATH`
   pointing at a working `config.json`, or an `appsettings.json` next to `JupyterSharp.Host.dll` with the same
   `AIProvider`/`OpenAI`|`Anthropic`|`AzureAIFoundry` shape.
 
@@ -76,7 +86,7 @@ jupytersharp run samples/tour.ipynb
 # or, without installing: dotnet run --project src/JupyterSharp.Cli -- run samples/tour.ipynb
 
 # pysharp/ontly/ralf need the same plugin paths as the host/extension — either pass them every time:
-jupytersharp run samples/tour.ipynb --kernel-paths "D:\dev\2026\repos\PySharp\src\PySharp.JupyterSharp.Kernel\bin\publish;D:\dev\2026\repos\ontly\src\JupyterSharp.Kernels.Ontly\bin\publish;D:\dev\MarcoParenzan\RalfAI\src\JupyterSharp.Kernels.Ralf\bin\publish"
+jupytersharp run samples/tour.ipynb --kernel-paths "D:\dev\2026\repos\PySharp\src\PySharp.JupyterSharp.Kernel\bin\publish;D:\dev\2026\repos\ontly\src\JupyterSharp.Kernels.Ontly\bin\publish;D:\Dev\BuildArtifacts\RalfAI\publish\JupyterSharp.Kernels.Ralf"
 
 # --output writes the executed notebook (with real outputs) elsewhere; --in-place overwrites the input
 jupytersharp run samples/tour.ipynb --output executed.ipynb
@@ -89,7 +99,7 @@ variable instead — every `jupytersharp`/`JupyterSharp.Host` invocation falls b
 
 ```powershell
 [Environment]::SetEnvironmentVariable('JUPYTERSHARP_KERNEL_PATHS',
-  'D:\dev\2026\repos\PySharp\src\PySharp.JupyterSharp.Kernel\bin\publish;D:\dev\2026\repos\ontly\src\JupyterSharp.Kernels.Ontly\bin\publish;D:\dev\MarcoParenzan\RalfAI\src\JupyterSharp.Kernels.Ralf\bin\publish',
+  'D:\dev\2026\repos\PySharp\src\PySharp.JupyterSharp.Kernel\bin\publish;D:\dev\2026\repos\ontly\src\JupyterSharp.Kernels.Ontly\bin\publish;D:\Dev\BuildArtifacts\RalfAI\publish\JupyterSharp.Kernels.Ralf',
   'User')
 ```
 

@@ -6,7 +6,7 @@ Suite-wide points are in [../ScienceSharp/OPENPOINTS.md](../ScienceSharp/OPENPOI
 | --- | --- | --- |
 | J-1 | `display`, `HTML`, `#r "nuget:"` and the `using var` rewrite are in the source, in the `preview.4` packages, in the installed tool and in the packaged host (checked over its protocol). The VS Code editor itself was not exercised. | partly done |
 | J-2 | The extension (win32-x64) is installed but no notebook was opened with it in VS Code. | open — one manual check |
-| J-3 | The Ontly and Ralf kernel plugins (other repos) still reference `JupyterNet.Kernels.Abstractions`, so the host cannot load them. They are not in the bundle. | open (suite S4) |
+| J-3 | The Ontly kernel plugin (another repo) still references `JupyterNet.Kernels.Abstractions`, so the host cannot load it. The Ralf plugin was migrated on 2026-12-05 and tried with `jupytersharp` 0.3.1-net11-preview.5 and a simulated provider; not with a real one, nor in VS Code. Neither is in the bundle. | open for Ontly and the bundle (suite S4) |
 | J-4 | MatSharp kernel: done 2026-11-06 as `MatSharp.JupyterSharp.Kernel` (id `matsharp`), with `NDSharp.JupyterSharp.Kernel` (id `ndsharp`); both load through `--kernel-paths` and run in a mixed notebook with the C# kernel. Not yet in the VS Code package: `package-extension.ps1` was extended to publish them and was not run. | done, packaging open |
 | J-5 | Linux x64 and macOS arm64 extension packages are built, never run. | open |
 | J-6 | Package size, solved for the native libraries: the notebook extension no longer bundles libtorch and OpenCV (win32-x64 153 MB → 43 MB, linux-x64 and darwin-arm64 43-46 MB). `build/package-extension.ps1 -BundleNatives` puts them back. Linux and macOS packages are built, not run. | done on Windows |

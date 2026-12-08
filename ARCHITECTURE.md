@@ -55,8 +55,8 @@ dependencies, `FSharp.Compiler.Service` among them). Each kernel project has one
 `FSharpKernelPlugin`, `PowerShellKernelPlugin`, `PowerFxKernelPlugin`) implementing `IKernelPlugin`.
 `build/BundledKernels.targets`, imported by `JupyterSharp.Host` and `JupyterSharp.Cli`, publishes the four into
 `kernels/<id>/` next to the host (after Build and after Publish). The kernels of the libraries are the same thing, built in
-their own repos (`PySharp.JupyterSharp.Kernel`, `MatSharp.JupyterSharp.Kernel`, `NDSharp.JupyterSharp.Kernel`; the Ontly
-and Ralf kernels are not migrated, OPENPOINTS J-3). An embedding application that wants a kernel without a folder passes the plugin to
+their own repos (`PySharp.JupyterSharp.Kernel`, `MatSharp.JupyterSharp.Kernel`, `NDSharp.JupyterSharp.Kernel`; Ralf in its own repo; the Ontly
+kernel is not migrated, OPENPOINTS J-3). An embedding application that wants a kernel without a folder passes the plugin to
 `new NotebookSession(plugins: [...])` (the tests and the embedding sample do). See "Plugin loading" below.
 
 **CSharp** ([src/JupyterSharp.Kernels.CSharp](src/JupyterSharp.Kernels.CSharp)) — `CSharpScript.RunAsync`
@@ -213,7 +213,7 @@ and `Ontly.Python.PythonGenerator`; diagnostics (if any) become the cell's error
 output is a self-contained HTML report (a summary table plus the generated C# and Python,
 HTML-escaped — no external CDN scripts, so it renders offline in the notebook's sandboxed webview).
 
-**Ralf** (plugin, `D:\dev\MarcoParenzan\RalfAI\src\JupyterSharp.Kernels.Ralf`) — the cell's text is
+**Ralf** (plugin, `D:\Dev\MarcoParenzan\RalfAI\src\JupyterSharp.Kernels.Ralf`) — the cell's text is
 sent as a prompt to a lazily-created `RalfAI.AgentEngine`, built around a custom `IAgentContext`
 (`JupyterSharpNotebookContext`) whose tools (`Notebook_ListCells`/`GetCell`/`RunCell`/`SetCellCode`)
 are closures over `INotebookHost` — the host's cache of every cell's index/language/code, refreshed
