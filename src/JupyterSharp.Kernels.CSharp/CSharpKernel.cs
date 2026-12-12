@@ -108,6 +108,20 @@ public sealed class CSharpKernel : IKernel, IVariableInjectable
         var fresh = resolved.Assemblies.Where(_referenced.Add).ToList();
         if (fresh.Count > 0) _options = _options.AddReferences(fresh.Select(p => MetadataReference.CreateFromFile(p)));
         NativeLibraries.Add(resolved.NativeDirectories);
+        LoadFirst(fresh);
+    }
+
+    // What a notebook asks for with #r wins over a plugin's private copy of the same assembly. All plugins share the default load context, and the
+    // plugin loader answers any unresolved name from a plugin's folder: without this, a cell could be bound to another version than the one it
+    // restored (SkiaSharp 4.x from a plugin against the native library of the 3.x package the notebook asked for). Loading by path first settles it.
+    // It cannot help when the plugin's kernel already ran in this process: the default context holds one version of an assembly.
+    private static void LoadFirst(IEnumerable<string> assemblies)
+    {
+        foreach (var path in assemblies)
+        {
+            try { System.Runtime.Loader.AssemblyLoadContext.Default.LoadFromAssemblyPath(path); }
+            catch (Exception ex) when (ex is FileLoadException or BadImageFormatException) { /* already loaded in another version, or a reference-only assembly */ }
+        }
     }
 
     private Task<ScriptState<object?>> RunAsync(string code, CancellationToken cancellationToken) => _state is null

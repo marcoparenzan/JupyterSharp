@@ -22,5 +22,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.0" />
+    <!-- Microsoft.PowerShell.SDK 7.6.6 brings 10.0.5, which has advisory GHSA-8965-ccpx-x224. -->
+    <PackageReference Include="System.Net.Http.WinHttpHandler" Version="11.0.1" />
   </ItemGroup>
 </Project>

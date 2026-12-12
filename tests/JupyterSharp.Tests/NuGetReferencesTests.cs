@@ -127,6 +127,18 @@ public class NuGetReferencesTests
         Assert.False(sink.HasError, string.Join("\n", sink.Errors.Select(e => e.Message)));
         Assert.Contains("Series", sink.Texts);
     }
+
+    [FactIfLocalFeed]
+    public async Task ARestoredAssemblyIsBoundInTheDefaultContextSoAPluginCopyCannotReplaceIt()
+    {
+        var kernel = new CSharpKernel();
+        var sink = new TestSink();
+
+        await kernel.ExecuteAsync("#r \"nuget: NDSharp.Frame\"\nSystem.Runtime.Loader.AssemblyLoadContext.GetLoadContext(typeof(NDSharp.Frame.DataFrame).Assembly) == System.Runtime.Loader.AssemblyLoadContext.Default", sink, default);
+
+        Assert.False(sink.HasError, string.Join("\n", sink.Errors.Select(e => e.Message)));
+        Assert.Contains("True", sink.Texts);
+    }
 }
 
 public class CellRewritesTests
