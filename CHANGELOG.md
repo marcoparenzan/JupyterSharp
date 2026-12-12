@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased (not packed, not published)
+
+- C# kernel: the assemblies a cell asks for with `#r "nuget: ..."` are loaded first, so a kernel plugin with its own copy of one of them
+  (the Ralf plugin ships SkiaSharp 4.x) no longer replaces it; `NDSharp.Plot` cells failed this way. Limit: if the plugin's kernel already ran
+  in the same process, its version stays.
+- PowerShell kernel: `System.Net.Http.WinHttpHandler` 11.0.1, instead of the 10.0.5 with advisory GHSA-8965-ccpx-x224.
+
 ## 0.3.1-net11-preview.6 — every kernel is a plugin (not packed, not published)
 
 - `JupyterSharp.Engine` no longer references any kernel project: `NotebookSession` creates kernels only from `IKernelPlugin`s. The four kernels
