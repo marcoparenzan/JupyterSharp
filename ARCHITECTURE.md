@@ -55,8 +55,7 @@ dependencies, `FSharp.Compiler.Service` among them). Each kernel project has one
 `FSharpKernelPlugin`, `PowerShellKernelPlugin`, `PowerFxKernelPlugin`) implementing `IKernelPlugin`.
 `build/BundledKernels.targets`, imported by `JupyterSharp.Host` and `JupyterSharp.Cli`, publishes the four into
 `kernels/<id>/` next to the host (after Build and after Publish). The kernels of the libraries are the same thing, built in
-their own repos (`PySharp.JupyterSharp.Kernel`, `MatSharp.JupyterSharp.Kernel`, `NDSharp.JupyterSharp.Kernel`; Ralf in its own repo; the Ontly
-kernel is not migrated, OPENPOINTS J-3). An embedding application that wants a kernel without a folder passes the plugin to
+their own repos (`PySharp.JupyterSharp.Kernel`, `MatSharp.JupyterSharp.Kernel`, `NDSharp.JupyterSharp.Kernel`; Ralf and Ontly in their own repos). An embedding application that wants a kernel without a folder passes the plugin to
 `new NotebookSession(plugins: [...])` (the tests and the embedding sample do). See "Plugin loading" below.
 
 **CSharp** ([src/JupyterSharp.Kernels.CSharp](src/JupyterSharp.Kernels.CSharp)) — `CSharpScript.RunAsync`
@@ -205,7 +204,7 @@ Stdout is captured via the `TextWriter` the engine was built with; a `display_ht
 is injected (`SetVariable`) so cells can push HTML explicitly, the same role `Display.Html` plays
 for C#.
 
-**Ontly** (plugin, `D:\dev\2026\repos\ontly\src\JupyterSharp.Kernels.Ontly`) — a cell is one full,
+**Ontly** (plugin, `D:\Dev\ontly\src\JupyterSharp.Kernels.Ontly`) — a cell is one full,
 standalone YAML contract (no cross-cell `includes` in v1 — Ontly's own `ContractLoader` supports
 them, but resolving an `include` relative to "a notebook cell" has no obvious meaning yet).
 Compiles it with the real `Ontly.Domain.ContractCompiler` against both `Ontly.CSharp.CSharpGenerator`

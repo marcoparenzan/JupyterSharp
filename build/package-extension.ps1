@@ -41,8 +41,8 @@ $plugins = @(
     @{ Name = "pysharp"; Project = (Join-Path $root "../PySharp/src/PySharp.JupyterSharp.Kernel/PySharp.JupyterSharp.Kernel.csproj"); Properties = @($(if ($BundleNatives) { "-p:PySharpExternalNatives=false" } else { "-p:PySharpExternalNatives=true" })) }
     @{ Name = "matsharp"; Project = (Join-Path $root "../MatSharp/src/MatSharp.JupyterSharp.Kernel/MatSharp.JupyterSharp.Kernel.csproj"); Properties = @() }
     @{ Name = "ndsharp"; Project = (Join-Path $root "../NDSharp/src/NDSharp.JupyterSharp.Kernel/NDSharp.JupyterSharp.Kernel.csproj"); Properties = @() }
-    # Ontly and Ralf plugins live in repos outside this suite and are still built against JupyterNet.Kernels.Abstractions,
-    # so the host cannot load them yet; add them here once they target JupyterSharp.Kernels.Abstractions.
+    # The Ontly and Ralf plugins live in repos outside this suite and are not bundled; users add their publish folders
+    # to jupytersharp.kernelPaths.
 )
 foreach ($plugin in $plugins) {
     $pluginOut = Join-Path $kernelsOut $plugin.Name
