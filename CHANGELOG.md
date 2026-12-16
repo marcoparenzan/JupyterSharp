@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased (not packed, not published)
+## 0.3.1-net11-preview.6, PowerShell preview.8 (packed 2026-12-17)
+
+- All packages packed. The PySharp, MatSharp and NDSharp kernel plugins are packages now and install with `ScienceSharp\Install-Kernels.ps1`.
 
 - C# kernel: the assemblies a cell asks for with `#r "nuget: ..."` are loaded first, so a kernel plugin with its own copy of one of them
   (the Ralf plugin ships SkiaSharp 4.x) no longer replaces it; `NDSharp.Plot` cells failed this way. Limit: if the plugin's kernel already ran
@@ -8,7 +10,7 @@
 - The Ontly kernel plugin (ontly repository) now targets JupyterSharp; documentation updated (J-3).
 - PowerShell kernel: `System.Net.Http.WinHttpHandler` 11.0.1, instead of the 10.0.5 with advisory GHSA-8965-ccpx-x224.
 
-## 0.3.1-net11-preview.6 — every kernel is a plugin (not packed, not published)
+## 0.3.1-net11-preview.6 — every kernel is a plugin
 
 - `JupyterSharp.Engine` no longer references any kernel project: `NotebookSession` creates kernels only from `IKernelPlugin`s. The four kernels
   JupyterSharp ships got a plugin class each (`CSharpKernelPlugin`, `FSharpKernelPlugin`, `PowerShellKernelPlugin`, `PowerFxKernelPlugin`) and are

@@ -25,7 +25,8 @@ Everything below is the detailed setup: prerequisites, building from source, the
 - `D:\Dev\NuGetLocalFeed` reachable (it is a source in the machine's NuGet.Config) and containing
   `JupyterSharp.Kernels.Abstractions` (pack it from this repo with `build/pack.ps1`, or pass `-p:Version=…` to `dotnet pack`)
   and `PySharp.Interpreter`.
-- The **PySharp kernel plugin** built once. It lives in the PySharp repo (`PySharp/src/PySharp.JupyterSharp.Kernel`):
+- The **PySharp, MatSharp and NDSharp kernel plugins** install from the NuGet feed with `ScienceSharp\Install-Kernels.ps1 -Register`.
+  To work on the PySharp one from source, instead, build the **PySharp kernel plugin** once. It lives in the PySharp repo (`PySharp/src/PySharp.JupyterSharp.Kernel`):
 
   ```powershell
   dotnet publish D:\Dev\Science\PySharp\src\PySharp.JupyterSharp.Kernel -c Release -o D:\Dev\Science\PySharp\src\PySharp.JupyterSharp.Kernel\bin\publish -r win-x64 --self-contained false
