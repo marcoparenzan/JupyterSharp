@@ -71,7 +71,7 @@ if ((@($package.contributes.languages.id) -join ",") -ne ($kernelIds -join ","))
 }
 
 Write-Host "==> THIRD-PARTY-NOTICES.md" -ForegroundColor Cyan
-& (Join-Path $PSScriptRoot "New-ThirdPartyNotices.ps1") -PublishDir $hostOut -OutFile (Join-Path $extensionDir "THIRD-PARTY-NOTICES.md")
+& (Join-Path $root "../ScienceSharp/notices/New-ThirdPartyNotices.ps1") -PublishDir $hostOut -OutFile (Join-Path $extensionDir "THIRD-PARTY-NOTICES.md")
 
 Push-Location $extensionDir
 try {

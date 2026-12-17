@@ -8,7 +8,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <PackageId>JupyterSharp.Cli</PackageId>
-    <Version>0.3.1-net11-preview.6</Version>
+    <Version>0.3.1-net11-preview.7</Version>
     <Authors>Marco Parenzan</Authors>
     <Description>Headless CLI for JupyterSharp: runs a .ipynb notebook's cells top to bottom without VS Code, for CI or scripting. Built on JupyterSharp.Engine, the same engine JupyterSharp.Host and any embedding application use.</Description>
     <PackAsTool>true</PackAsTool>
@@ -19,4 +19,5 @@
   </ItemGroup>
   <!-- The four kernels JupyterSharp ships, published into kernels/<id>/ like every other kernel plugin. -->
   <Import Project="..\..\build\BundledKernels.targets" />
+  <Import Project="..\..\..\ScienceSharp\notices\ThirdPartyNotices.targets" />
 </Project>
