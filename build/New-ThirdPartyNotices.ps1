@@ -54,7 +54,7 @@ $sections = foreach ($key in $packages.Keys | Sort-Object) {
     if ($expression) { "- Licence: $expression"; foreach ($e in $expression -split '\s+(?:OR|AND|WITH)\s+|[()\s]+' | Where-Object { $_ }) { $spdx[$e] = $true } }
     elseif (-not $files) { "- Licence: see $($meta.licenseUrl)" }
     if ($meta.projectUrl) { "- Project: $($meta.projectUrl)" }
-    foreach ($file in $files) { "`n### $($file.Name)`n`n````````text`n$((Get-Content $file.FullName -Raw).TrimEnd())`n````````" }
+    foreach ($file in $files) { "`n### $($file.Name)`n`n````````text`n$(((Get-Content $file.FullName -Raw) -replace "`0", "").TrimEnd())`n````````" }
     ''
 }
 if ($missing) { throw "No licence information for: $($missing -join ', ')" }
