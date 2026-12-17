@@ -1,6 +1,6 @@
 #!/usr/bin/env pwsh
 # Publishes JupyterSharp.Host (with the four kernels it ships, in host/kernels) and the library kernel plugins into vscode-extension/host
-# (framework-dependent — the target machine needs the .NET 10 runtime, same as every other tool
+# (framework-dependent — the target machine needs the .NET 11 runtime, same as every other tool
 # in D:\dev), then builds and packages the VS Code extension as a .vsix. Requires Node.js/npm on
 # PATH.
 #
@@ -54,6 +54,8 @@ foreach ($plugin in $plugins) {
 # the host's own build into host/kernels, plus the plugins above): ask it, and write one contributes.languages entry per
 # kernel id. An existing entry keeps its extra fields (csharp's .cs, fsharp's .fs); an id with no kernel is dropped.
 Write-Host "==> JupyterSharp.Host --list-kernels" -ForegroundColor Cyan
+# Only what is inside the package: a plugin this machine has in JUPYTERSHARP_KERNEL_PATHS is not part of it.
+$env:JUPYTERSHARP_KERNEL_PATHS = $null
 $kernelIds = @(dotnet (Join-Path $hostOut "JupyterSharp.Host.dll") --list-kernels | Where-Object { $_ -match '^[a-z0-9-]+$' })
 if ($kernelIds.Count -eq 0) { throw "The packaged host lists no kernels." }
 Write-Host ("    " + ($kernelIds -join ", "))
@@ -67,6 +69,9 @@ if ((@($package.contributes.languages.id) -join ",") -ne ($kernelIds -join ","))
     $package.contributes.languages = @($kernelIds | ForEach-Object { if ($existing.ContainsKey($_)) { $existing[$_] } else { [pscustomobject]@{ id = $_; aliases = @($_) } } })
     $package | ConvertTo-Json -Depth 32 | Set-Content $packageJsonPath -Encoding utf8
 }
+
+Write-Host "==> THIRD-PARTY-NOTICES.md" -ForegroundColor Cyan
+& (Join-Path $PSScriptRoot "New-ThirdPartyNotices.ps1") -PublishDir $hostOut -OutFile (Join-Path $extensionDir "THIRD-PARTY-NOTICES.md")
 
 Push-Location $extensionDir
 try {

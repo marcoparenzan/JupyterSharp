@@ -15,6 +15,12 @@
     <ProjectReference Include="$(MSBuildThisFileDirectory)../src/JupyterSharp.Kernels.PowerFx/JupyterSharp.Kernels.PowerFx.csproj" BundledKernel="powerfx" ReferenceOutputAssembly="false" Private="false" PrivateAssets="all" />
   </ItemGroup>
 
+  <!-- With a runtime id the kernels have not been built for it (they are referenced only to order the build), so publishing builds them. -->
+  <PropertyGroup>
+    <_BundledKernelNoBuild>true</_BundledKernelNoBuild>
+    <_BundledKernelNoBuild Condition="'$(RuntimeIdentifier)' != ''">false</_BundledKernelNoBuild>
+  </PropertyGroup>
+
   <Target Name="_CollectBundledKernels">
     <ItemGroup>
       <_BundledKernel Include="@(ProjectReference)" Condition="'%(ProjectReference.BundledKernel)' != ''" />
@@ -29,6 +35,6 @@
 
   <Target Name="PublishBundledKernelsAfterPublish" AfterTargets="Publish" DependsOnTargets="_CollectBundledKernels">
     <MSBuild Projects="@(_BundledKernel)" Targets="Publish"
-             Properties="NoBuild=true;Configuration=$(Configuration);PublishDir=$(PublishDir)kernels/%(_BundledKernel.BundledKernel)/" />
+             Properties="NoBuild=$(_BundledKernelNoBuild);Configuration=$(Configuration);PublishDir=$(PublishDir)kernels/%(_BundledKernel.BundledKernel)/" />
   </Target>
 </Project>

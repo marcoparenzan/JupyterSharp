@@ -8,3 +8,4 @@ out/
 .vscode-test/
 .ralfai/
 vscode-extension/host/
+vscode-extension/THIRD-PARTY-NOTICES.md
