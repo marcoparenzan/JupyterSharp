@@ -7,7 +7,7 @@ the suite plan ([../ScienceSharp/ROADMAP.md](../ScienceSharp/ROADMAP.md), phase 
 
 - Every kernel is a plugin (2026-11-07): `csharp`, `fsharp`, `powershell`, `powerfx` ship with the host as plugins; the libraries own `pysharp`, `matsharp`, `ndsharp`. Tests: 73/73.
 - The C# kernel runs notebooks written for .NET Interactive / Polyglot Notebooks: `display(...)`, `HTML(...)`, `#r "nuget: Id, Version"` and top-level `using var`.
-- Global tool `jupytersharp` `0.3.1-net11-preview.4` and VS Code extension `0.2.1` (win32-x64, bundling host `.4`) are installed. Both run `#r "nuget:"` notebooks; the packaged host was tested with a nuget cell over its protocol.
+- Global tool `jupytersharp` `0.3.1-net11-preview.8` and VS Code extension `0.2.4` (win32-x64) are installed (2026-12-20). Both run `#r "nuget:"` notebooks; the packaged host was tested with a nuget cell over its protocol.
 - Every notebook of the ecosystem gate runs in JupyterSharp (32 gate steps, all exit 0; the 13 NDSharp notebooks are a step of their own).
 - Packaging per platform: `build/package-extension.ps1 -Runtime win-x64|linux-x64|osx-arm64`.
 
@@ -21,6 +21,15 @@ the suite plan ([../ScienceSharp/ROADMAP.md](../ScienceSharp/ROADMAP.md), phase 
 6. **Ontly and Ralf plugins:** both are migrated; decide whether to bundle them (J-3).
 7. **Clean-up:** historical JupyterNet names in docs, 80 uncommitted changes (J-8, J-9, J-11).
 8. **Publication:** only on request (suite D-F3): packages, tool and Marketplace.
+
+## Electronics course: what it needs here (2026-12-20, planned)
+
+Plan and order: [Courses/Electronics/PLAN.md](../Courses/Electronics/PLAN.md). Each item is due just before the lesson in brackets.
+
+- [x] MatSharp kernel `0.1.0-net11-preview.4` installed from the feed and registered; verified with the `jupytersharp` tool (2026-12-20).
+- [ ] MatSharp notebook with equations and figures opened, run and read in VS Code [1].
+- [x] Executed notebook to Markdown with its figures: `run --markdown` (2026-12-20, tool `0.3.1-net11-preview.8` packed and installed).
+- [ ] Audio output: a player under the cell, and a sound file linked from the Markdown page [109].
 
 ## Not planned
 

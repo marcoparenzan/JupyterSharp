@@ -11,7 +11,7 @@ dotnet tool install --global JupyterSharp.Cli --add-source D:\Dev\NuGetLocalFeed
 jupytersharp run notebook.ipynb --output executed.ipynb
 
 # the extension (per-platform package: win32-x64, linux-x64, darwin-arm64)
-code --install-extension JupyterSharp\vscode-extension\jupytersharp-notebook-win32-x64-0.2.3.vsix --force
+code --install-extension JupyterSharp\vscode-extension\jupytersharp-notebook-win32-x64-0.2.4.vsix --force
 ```
 
 Build the extension packages with `build/package-extension.ps1 -Runtime win-x64|linux-x64|osx-arm64` (43-46 MB each). The PySharp plugin in them has no libtorch or OpenCV: install those with `ScienceSharp\Install-Natives.ps1`, or build with `-BundleNatives` for a self-contained package of about 350 MB on Windows. The PySharp kernel plugin is
@@ -96,7 +96,15 @@ jupytersharp run samples/tour.ipynb --kernel-paths "D:\dev\2026\repos\PySharp\sr
 
 # --output writes the executed notebook (with real outputs) elsewhere; --in-place overwrites the input
 jupytersharp run samples/tour.ipynb --output executed.ipynb
+
+# --markdown writes the executed notebook as a Markdown page (tool 0.3.1-net11-preview.8 or later)
+jupytersharp run samples/tour.ipynb --markdown tour.md
 ```
+
+`--markdown` copies the Markdown cells as they are, equations included, and puts code and text outputs in fenced blocks. Figures are saved
+as files in `tour_images/`, next to the page; an SVG chart sent as HTML becomes an `.svg` file. The page is written only if every cell ran
+without error. A later export replaces the figures it wrote before and leaves any other file in that folder. Relative links in the notebook
+are not rewritten, so write the page in the notebook's own folder if it has any.
 
 `--fail-fast` stops at the first cell whose output is an error instead of running the rest.
 

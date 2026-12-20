@@ -19,6 +19,7 @@ if (args.Length == 0 || args[0] != "run")
 string? notebookPath = null;
 string? kernelPathsArg = null;
 string? outputPath = null;
+string? markdownPath = null;
 var inPlace = false;
 var failFast = false;
 
@@ -28,6 +29,7 @@ for (var i = 1; i < args.Length; i++)
     {
         case "--kernel-paths" when i + 1 < args.Length: kernelPathsArg = args[++i]; break;
         case "--output" when i + 1 < args.Length: outputPath = args[++i]; break;
+        case "--markdown" when i + 1 < args.Length: markdownPath = args[++i]; break;
         case "--in-place": inPlace = true; break;
         case "--fail-fast": failFast = true; break;
         default:
@@ -69,12 +71,19 @@ foreach (var cell in document.CodeCells)
 if (inPlace) document.Save(notebookPath);
 else if (outputPath is not null) document.Save(outputPath);
 
+if (markdownPath is not null)
+{
+    // The Markdown is for readers: never write it from a run that is incomplete or has errors.
+    if (overallOk) MarkdownExporter.Save(document, markdownPath);
+    else Console.Error.WriteLine($"Markdown not written, because a cell failed: {markdownPath}");
+}
+
 return overallOk ? 0 : 1;
 
 static void PrintUsage()
 {
     Console.Error.WriteLine("""
-        jupytersharp run <notebook.ipynb> [--kernel-paths p1;p2;p3] [--output <file>] [--in-place] [--fail-fast]
+        jupytersharp run <notebook.ipynb> [--kernel-paths p1;p2;p3] [--output <file>] [--in-place] [--markdown <file.md>] [--fail-fast]
         jupytersharp kernels [--kernel-paths p1;p2;p3]
 
           kernels         List the ids of the installed kernels, one per line.
@@ -82,6 +91,9 @@ static void PrintUsage()
                           the kernels/ folder next to jupytersharp (csharp, fsharp, powershell, powerfx) is always searched.
           --output <file> Write the executed notebook (with outputs) to <file>; the input is left untouched.
           --in-place      Write the executed notebook (with outputs) back to <notebook.ipynb>.
+          --markdown <file.md>
+                          Write the executed notebook as Markdown, with its figures in <file>_images/ next to it.
+                          Not written if a cell fails.
           --fail-fast     Stop at the first cell whose output includes an error, instead of running the rest.
 
         Exit code: 0 if every cell ran without error, 1 otherwise.

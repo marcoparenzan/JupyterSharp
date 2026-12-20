@@ -12,8 +12,9 @@ namespace JupyterSharp.Engine;
 /// NDSharp, ...). The search always covers <c>&lt;host base dir&gt;/kernels/*</c>, then the directories of
 /// <paramref name="kernelPathsOverride"/> if given (e.g. the CLI's <c>--kernel-paths</c>), else of
 /// <c>JUPYTERSHARP_KERNEL_PATHS</c> (an OS path-list, one directory per plugin — each expected to be that
-/// plugin project's own <c>dotnet publish</c> output). A later directory wins over an earlier one with the
-/// same kernel id, so a configured path can replace a bundled kernel during development.
+/// plugin project's own <c>dotnet publish</c> output). A configured directory replaces a bundled one that holds the same
+/// plugin assembly, and a later configured directory an earlier one: the choice is made before anything is loaded, because
+/// one process cannot load two copies of an assembly (see <see cref="SelectPluginDirectories"/>).
 ///
 /// Every plugin loads into the default load context via <see cref="Assembly.LoadFrom"/>, which —
 /// specifically for this case — comes with .NET's own "LoadFrom context" dependency probing: an
@@ -61,23 +62,50 @@ public static class KernelPluginLoader
     private static IEnumerable<string> ResolvePluginDirectories(IEnumerable<string>? overridePaths)
     {
         var bundledRoot = Path.Combine(AppContext.BaseDirectory, "kernels");
-        if (Directory.Exists(bundledRoot))
-            foreach (var directory in Directory.GetDirectories(bundledRoot).Order(StringComparer.Ordinal)) yield return directory;
-
-        IEnumerable<string> configured = overridePaths
+        IEnumerable<string> bundled = Directory.Exists(bundledRoot) ? Directory.GetDirectories(bundledRoot).Order(StringComparer.Ordinal) : [];
+        var configured = overridePaths
             ?? (Environment.GetEnvironmentVariable("JUPYTERSHARP_KERNEL_PATHS") ?? "")
                 .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        foreach (var path in configured)
-            if (Directory.Exists(path)) yield return path;
+        return SelectPluginDirectories(bundled, configured.Where(Directory.Exists));
     }
+
+    /// <summary>
+    /// One directory per plugin assembly, in load order. The order matters because all plugins share one load context and a
+    /// dependency is taken from the first folder that has it: a configured plugin that replaces a bundled one comes first, so
+    /// it finds its own dependencies and not the bundled plugins' older copies; then the other bundled plugins; then the
+    /// configured plugins that replace nothing.
+    /// </summary>
+    internal static IReadOnlyList<string> SelectPluginDirectories(IEnumerable<string> bundled, IEnumerable<string> configured)
+    {
+        // A folder without a main assembly stands for itself, so that the caller can still warn about it.
+        static string Key(string directory) => MainAssembly(directory) is { } path ? Path.GetFileName(path) : Path.GetFullPath(directory);
+
+        var bundledByKey = bundled.Select(directory => (Key: Key(directory), Directory: directory)).ToList();
+        var configuredByKey = new List<(string Key, string Directory)>();
+        foreach (var directory in configured)
+        {
+            var key = Key(directory);
+            configuredByKey.RemoveAll(entry => SameKey(entry.Key, key));
+            configuredByKey.Add((key, directory));
+        }
+
+        bool IsBundled(string key) => bundledByKey.Any(entry => SameKey(entry.Key, key));
+        bool IsConfigured(string key) => configuredByKey.Any(entry => SameKey(entry.Key, key));
+        return [.. configuredByKey.Where(entry => IsBundled(entry.Key)).Select(entry => entry.Directory),
+            .. bundledByKey.Where(entry => !IsConfigured(entry.Key)).Select(entry => entry.Directory),
+            .. configuredByKey.Where(entry => !IsBundled(entry.Key)).Select(entry => entry.Directory)];
+
+        static bool SameKey(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>A `dotnet publish` output has exactly one &lt;name&gt;.deps.json, next to its matching main DLL; every other
+    /// DLL in the folder is a dependency and has no deps.json of its own.</summary>
+    private static string? MainAssembly(string directory) =>
+        Directory.GetFiles(directory, "*.dll").FirstOrDefault(dll => File.Exists(Path.ChangeExtension(dll, ".deps.json")));
 
     private static IKernelPlugin? LoadPlugin(string directory)
     {
-        // A `dotnet publish` output has exactly one <name>.deps.json, next to its matching main
-        // DLL; every other DLL in the folder is a dependency and has no deps.json of its own.
-        var mainAssemblyPath = Directory.GetFiles(directory, "*.dll")
-            .FirstOrDefault(dll => File.Exists(Path.ChangeExtension(dll, ".deps.json")));
-        if (mainAssemblyPath is null) return null;
+        if (MainAssembly(directory) is not { } mainAssemblyPath) return null;
 
         RegisterNativeProbing(directory);
         var assembly = Assembly.LoadFrom(mainAssemblyPath);
