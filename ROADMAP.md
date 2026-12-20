@@ -24,12 +24,12 @@ the suite plan ([../ScienceSharp/ROADMAP.md](../ScienceSharp/ROADMAP.md), phase 
 
 ## Electronics course: what it needs here (2026-12-20, planned)
 
-Plan and order: [Courses/Electronics/PLAN.md](../Courses/Electronics/PLAN.md). Each item is due just before the lesson in brackets.
+Plan and order: [Courses/Electronics/PLAN.md](../Courses/Electronics/PLAN.md). Each item is due just before the chapter in brackets (part.chapter).
 
-- [x] MatSharp kernel `0.1.0-net11-preview.4` installed from the feed and registered; verified with the `jupytersharp` tool (2026-12-20).
-- [ ] MatSharp notebook with equations and figures opened, run and read in VS Code [1].
-- [x] Executed notebook to Markdown with its figures: `run --markdown` (2026-12-20, tool `0.3.1-net11-preview.8` packed and installed).
-- [ ] Audio output: a player under the cell, and a sound file linked from the Markdown page [109].
+- [x] MatSharp kernel `0.1.0-net11-preview.6` installed from the feed and registered; verified with the `jupytersharp` tool (2026-12-20).
+- [x] MatSharp notebook with equations and figures opened, run and read in VS Code [1.1]: 2026-12-20, extension 0.2.5.
+- [x] Executed notebook to Markdown with its figures: `run --markdown` (2026-12-20, tool `0.3.1-net11-preview.9` packed and installed).
+- [ ] Audio output: a player under the cell, and a sound file linked from the Markdown page [14.1].
 
 ## Not planned
 
