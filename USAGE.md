@@ -101,7 +101,7 @@ jupytersharp run samples/tour.ipynb --output executed.ipynb
 jupytersharp run samples/tour.ipynb --markdown tour.md
 ```
 
-`--markdown` copies the Markdown cells as they are, equations included, and puts code and text outputs in fenced blocks. Figures are saved
+`--markdown` copies the Markdown cells as they are, equations included, and puts code and text outputs in fenced blocks. Figures are saved A WAV sound embedded in an output (MatSharp `sound`) is saved next to the figures and linked.
 as files in `tour_images/`, next to the page; an SVG chart sent as HTML becomes an `.svg` file. The page is written only if every cell ran
 without error. A later export replaces the figures it wrote before and leaves any other file in that folder. Relative links in the notebook
 are not rewritten, so write the page in the notebook's own folder if it has any.

@@ -41,6 +41,16 @@ public class MarkdownExporterTests
     }
 
     [Fact]
+    public void An_embedded_sound_becomes_a_wav_file_with_a_link()
+    {
+        var (markdown, images) = MarkdownExporter.Convert(Document(
+            Code("matsharp", "", NotebookOutput.Display("text/html", "<audio controls src=\"data:audio/wav;base64,AQID\"></audio>"))), "n_images");
+
+        Assert.Equal("[Listen (WAV)](n_images/cell-000-1.wav)\n", markdown);
+        Assert.Equal([1, 2, 3], Assert.Single(images).Content);
+    }
+
+    [Fact]
     public void Fence_is_longer_than_the_backticks_inside() =>
         Assert.Equal("````csharp\nvar a = \"```\";\n````\n", MarkdownExporter.Convert(Document(Code("csharp", "var a = \"```\";")), "x").Markdown);
 

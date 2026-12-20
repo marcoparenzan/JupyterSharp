@@ -63,6 +63,14 @@ public static partial class MarkdownExporter
                 {
                     FlushText();
                     var trimmed = html.Trim();
+                    // A sound embedded in the page becomes a file too: viewers drop the player, a link still works.
+                    if (WavPlayer().Match(trimmed) is { Success: true } player)
+                    {
+                        var clip = string.Create(CultureInfo.InvariantCulture, $"cell-{cell.Index:000}-{++imageNumber}.wav");
+                        images.Add(new ExportedImage(clip, System.Convert.FromBase64String(player.Groups[1].Value)));
+                        blocks.Add($"[Listen (WAV)]({Uri.EscapeDataString(imageFolder)}/{clip})");
+                        continue;
+                    }
                     // Markdown viewers such as GitHub remove inline SVG, so a chart becomes a file.
                     if (SingleSvg().IsMatch(trimmed)) AddImage("svg", SvgBytes(trimmed));
                     else if (trimmed.Length > 0) blocks.Add(BlankLines().Replace(Normalize(trimmed), "\n")); // a blank line would end the HTML block
@@ -87,7 +95,7 @@ public static partial class MarkdownExporter
             {
                 var name = string.Create(CultureInfo.InvariantCulture, $"cell-{cell.Index:000}-{++imageNumber}.{extension}");
                 images.Add(new ExportedImage(name, content));
-                blocks.Add($"![Figure {images.Count}]({Uri.EscapeDataString(imageFolder)}/{name})");
+                blocks.Add($"![Figure {images.Count(i => !i.FileName.EndsWith(".wav", StringComparison.Ordinal))}]({Uri.EscapeDataString(imageFolder)}/{name})");
             }
         }
 
@@ -131,9 +139,10 @@ public static partial class MarkdownExporter
 
     private static string Normalize(string value) => value.Replace("\r\n", "\n");
 
-    [GeneratedRegex(@"^cell-\d{3,}-\d+\.(png|jpg|gif|webp|svg)$")] private static partial Regex OwnImageName();
+    [GeneratedRegex(@"^cell-\d{3,}-\d+\.(png|jpg|gif|webp|svg|wav)$")] private static partial Regex OwnImageName();
     [GeneratedRegex(@"^<svg\b(?:(?!<svg\b).)*</svg>$", RegexOptions.Singleline)] private static partial Regex SingleSvg();
     [GeneratedRegex("<svg[^>]*>")] private static partial Regex SvgTag();
     [GeneratedRegex(@"\n[ \t]*(?:\n[ \t]*)+")] private static partial Regex BlankLines();
+    [GeneratedRegex("^<audio\\b[^>]*\\ssrc=\"data:audio/wav;base64,([A-Za-z0-9+/=]+)\"[^>]*>\\s*</audio>$")] private static partial Regex WavPlayer();
     [GeneratedRegex("`+")] private static partial Regex Backticks();
 }
