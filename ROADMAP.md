@@ -7,7 +7,7 @@ the suite plan ([../ScienceSharp/ROADMAP.md](../ScienceSharp/ROADMAP.md), phase 
 
 - Every kernel is a plugin (2026-11-07): `csharp`, `fsharp`, `powershell`, `powerfx` ship with the host as plugins; the libraries own `pysharp`, `matsharp`, `ndsharp`. Tests: 73/73.
 - The C# kernel runs notebooks written for .NET Interactive / Polyglot Notebooks: `display(...)`, `HTML(...)`, `#r "nuget: Id, Version"` and top-level `using var`.
-- Global tool `jupytersharp` `0.3.1-net11-preview.8` and VS Code extension `0.2.4` (win32-x64) are installed (2026-12-20). Both run `#r "nuget:"` notebooks; the packaged host was tested with a nuget cell over its protocol.
+- Global tool `jupytersharp` `0.3.1-net11-preview.9` and VS Code extension `0.2.5` (win32-x64) are installed (2026-12-20). Both run `#r "nuget:"` notebooks; the packaged host was tested with a nuget cell over its protocol.
 - Every notebook of the ecosystem gate runs in JupyterSharp (32 gate steps, all exit 0; the 13 NDSharp notebooks are a step of their own).
 - Packaging per platform: `build/package-extension.ps1 -Runtime win-x64|linux-x64|osx-arm64`.
 

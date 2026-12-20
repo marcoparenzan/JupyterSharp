@@ -11,7 +11,7 @@ dotnet tool install --global JupyterSharp.Cli --add-source D:\Dev\NuGetLocalFeed
 jupytersharp run notebook.ipynb --output executed.ipynb
 
 # the extension (per-platform package: win32-x64, linux-x64, darwin-arm64)
-code --install-extension JupyterSharp\vscode-extension\jupytersharp-notebook-win32-x64-0.2.4.vsix --force
+code --install-extension JupyterSharp\vscode-extension\jupytersharp-notebook-win32-x64-0.2.5.vsix --force
 ```
 
 Build the extension packages with `build/package-extension.ps1 -Runtime win-x64|linux-x64|osx-arm64` (43-46 MB each). The PySharp plugin in them has no libtorch or OpenCV: install those with `ScienceSharp\Install-Natives.ps1`, or build with `-BundleNatives` for a self-contained package of about 350 MB on Windows. The PySharp kernel plugin is

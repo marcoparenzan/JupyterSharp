@@ -1,6 +1,10 @@
 # Changelog
 
-## Engine preview.8, Host preview.8, CLI preview.9 (2026-12-20)
+## VS Code extension 0.2.5 (built and installed 2026-12-20, not published)
+
+- Host with the kernel loading fix (J-17), and the MatSharp kernel preview.6: complex matrices, `filter`, `schematic`.
+
+## Engine preview.8, Host preview.8, CLI preview.9 (2026-12-20, packed; tool installed)
 
 - A kernel plugin in `--kernel-paths` / `JUPYTERSHARP_KERNEL_PATHS` now really replaces the bundled one with the same assembly (J-17).
 
