@@ -3,7 +3,7 @@
   "icon": "icon.png",
   "displayName": "JupyterSharp Notebook",
   "description": "C#, F#, PowerShell, Power Fx, PySharp, Ontly and Ralf .ipynb notebooks in VS Code, backed by a JupyterSharp.Host process.",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "publisher": "marcoparenzan",
   "license": "MIT",
   "engines": {
@@ -38,7 +38,10 @@
       { "id": "ndsharp", "aliases": ["NDSharp"] },
       { "id": "powerfx", "aliases": ["Power Fx"] },
       { "id": "powershell", "aliases": ["PowerShell"] },
-      { "id": "pysharp", "aliases": ["PySharp"] }
+      { "id": "pysharp", "aliases": ["PySharp"] },
+      { "id": "ontly", "aliases": ["Ontly"] },
+      { "id": "ralf", "aliases": ["Ralf"] },
+      { "id": "sketch9", "aliases": ["Sketch9"] }
     ],
     "commands": [
       {
@@ -69,7 +72,7 @@
           "type": "array",
           "items": { "type": "string" },
           "default": [],
-          "description": "Directories JupyterSharp.Host scans for kernel plugins (pysharp/ontly/ralf), forwarded to it as JUPYTERSHARP_KERNEL_PATHS. Each is one plugin's own 'dotnet publish' output. Defaults to the PySharp plugin in the Science suite; override to use your own plugin builds."
+          "description": "Directories of kernel plugins that the extension does not bundle (ontly, ralf, sketch9), forwarded to JupyterSharp.Host as JUPYTERSHARP_KERNEL_PATHS. Each is one plugin's own 'dotnet publish' output."
         }
       }
     }

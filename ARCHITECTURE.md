@@ -339,7 +339,8 @@ no NDJSON — just a library call.
   extension is also installed, which handles `.ipynb` for actual Python/Jupyter kernels).
 - `kernelController.ts` — one `NotebookController`
   (`supportedLanguages` is read from the extension's own `package.json` `contributes.languages`, which `build/package-extension.ps1`
-  regenerates from `JupyterSharp.Host --list-kernels`: one language per bundled kernel; the same "pick a language per
+  regenerates from `JupyterSharp.Host --list-kernels`, plus the external kernels of `-ExternalKernels`, since VS Code takes
+  languages only from `package.json`; the same "pick a language per
   cell" shape dotnet-interactive's polyglot notebooks used) per extension activation; one
   `HostClient`/host process per open notebook document, keyed by URI. `jupytersharp.kernelPaths`
   (a setting, array of directories) is forwarded to the spawned host as `JUPYTERSHARP_KERNEL_PATHS`.

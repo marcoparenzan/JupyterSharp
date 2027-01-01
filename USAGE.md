@@ -167,7 +167,8 @@ window:
   default for every `.ipynb` in that workspace.
 - Run **JupyterSharp: New Notebook**, or open `samples/tour.ipynb` from the repo root.
 - Each cell picks its language from VS Code's usual cell-language picker: `csharp`, `fsharp`,
-  `powershell`, `powerfx`, `pysharp`, `matsharp` or `ndsharp`: the languages listed in the extension's `package.json`, one per bundled kernel.
+  `powershell`, `powerfx`, `pysharp`, `matsharp` or `ndsharp` (bundled), and `ontly`, `ralf` or `sketch9` (not bundled: add
+  their publish folders to `jupytersharp.kernelPaths`). VS Code runs only the languages listed in the extension's `package.json`.
 - Run a cell with the usual ▷ button/`Ctrl+Enter`. The first cell of a session starts a
   `JupyterSharp.Host` process for that notebook (visible, if needed, in the **JupyterSharp** output channel —
   stderr from the host lands there, including a warning per kernel plugin that failed to load);
@@ -261,4 +262,5 @@ List the cells in this notebook, then run the first PySharp cell and tell me wha
 `package-extension.ps1` bundles the library plugins into `vscode-extension/host/kernels/<name>/` (the host's build already put its four
 kernels there) so a packaged `.vsix` works standalone, without the library repos present — that folder is always searched by
 `KernelPluginLoader` (`<host base dir>/kernels/*`). It then asks the packaged host for its kernel ids and rewrites
-`contributes.languages` in `package.json` to match, only when the list changed.
+`contributes.languages` in `package.json` to match, only when the list changed. The ids given by `-ExternalKernels`
+(default `ontly`, `ralf`, `sketch9`) are declared too: a new kernel that is not bundled has to be added there to be usable from VS Code.

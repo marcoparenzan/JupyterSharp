@@ -16,7 +16,10 @@ param(
     [ValidateSet("win-x64", "linux-x64", "osx-arm64")]
     [string]$Runtime = "win-x64",
     # Bundle libtorch and OpenCV in the PySharp plugin (a package of 350+ MB on Windows) instead of leaving them to Install-Natives.ps1.
-    [switch]$BundleNatives
+    [switch]$BundleNatives,
+    # Kernels that are not bundled but that users add through jupytersharp.kernelPaths. VS Code runs only the languages
+    # declared in package.json, so they are declared too.
+    [string[]]$ExternalKernels = @("ontly", "ralf", "sketch9")
 )
 
 # .NET runtime id -> VS Code platform target (vsce package --target).
@@ -52,21 +55,23 @@ foreach ($plugin in $plugins) {
 
 # The notebook languages are the kernels the packaged host actually loads (the four JupyterSharp ships, published by
 # the host's own build into host/kernels, plus the plugins above): ask it, and write one contributes.languages entry per
-# kernel id. An existing entry keeps its extra fields (csharp's .cs, fsharp's .fs); an id with no kernel is dropped.
+# kernel id, plus one for each of $ExternalKernels. An existing entry keeps its extra fields (csharp's .cs, fsharp's .fs);
+# an id with no kernel that is not external is dropped.
 Write-Host "==> JupyterSharp.Host --list-kernels" -ForegroundColor Cyan
 # Only what is inside the package: a plugin this machine has in JUPYTERSHARP_KERNEL_PATHS is not part of it.
 $env:JUPYTERSHARP_KERNEL_PATHS = $null
 $kernelIds = @(dotnet (Join-Path $hostOut "JupyterSharp.Host.dll") --list-kernels | Where-Object { $_ -match '^[a-z0-9-]+$' })
 if ($kernelIds.Count -eq 0) { throw "The packaged host lists no kernels." }
 Write-Host ("    " + ($kernelIds -join ", "))
+$languageIds = @($kernelIds) + @($ExternalKernels | Where-Object { $_ -notin $kernelIds })
 $packageJsonPath = Join-Path $extensionDir "package.json"
 $package = Get-Content $packageJsonPath -Raw | ConvertFrom-Json
 $existing = @{}
 foreach ($language in $package.contributes.languages) { $existing[$language.id] = $language }
-if ((@($package.contributes.languages.id) -join ",") -ne ($kernelIds -join ",")) {
+if ((@($package.contributes.languages.id) -join ",") -ne ($languageIds -join ",")) {
     # Rewritten only when the kernels changed: ConvertTo-Json reformats the whole file.
     Write-Host "    package.json languages updated" -ForegroundColor Yellow
-    $package.contributes.languages = @($kernelIds | ForEach-Object { if ($existing.ContainsKey($_)) { $existing[$_] } else { [pscustomobject]@{ id = $_; aliases = @($_) } } })
+    $package.contributes.languages = @($languageIds | ForEach-Object { if ($existing.ContainsKey($_)) { $existing[$_] } else { [pscustomobject]@{ id = $_; aliases = @($_) } } })
     $package | ConvertTo-Json -Depth 32 | Set-Content $packageJsonPath -Encoding utf8
 }
 

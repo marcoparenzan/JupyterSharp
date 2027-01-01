@@ -1,5 +1,10 @@
 # Changelog
 
+## VS Code extension 0.2.6 (built, not installed, not published)
+
+- The `ontly`, `ralf` and `sketch9` languages are declared again, so cells of kernels added through
+  `jupytersharp.kernelPaths` can be selected and run (J-18).
+
 ## VS Code extension 0.2.5 (built and installed 2026-12-20, not published)
 
 - Host with the kernel loading fix (J-17), and the MatSharp kernel preview.6: complex matrices, `filter`, `schematic`.
